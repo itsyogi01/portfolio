@@ -1,5 +1,6 @@
 
 from pathlib import Path
+from fastapi.responses import Response
 
 from fastapi import FastAPI, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse, PlainTextResponse
@@ -182,4 +183,21 @@ def update_profile(
     database.update_user_name(user_id, name)
 
     return RedirectResponse("/dashboard", status_code=303)
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap():
+    xml_content = """<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url>
+            <loc>https://portfolio-t2mk.onrender.com/</loc>
+            <changefreq>weekly</changefreq>
+            <priority>1.0</priority>
+        </url>
+    </urlset>
+    """
+    return Response(
+        content=xml_content,
+        media_type="application/xml"
+    )
 
